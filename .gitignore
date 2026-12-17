@@ -1,0 +1,17 @@
+# Build and simulation artifacts
+build/
+*.vvp
+*.vcd
+*.lxt
+*.lxt2
+*.fst
+*.log
+obj_dir/
+
+# Editor and OS files
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
