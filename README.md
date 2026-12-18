@@ -127,7 +127,7 @@ See [docs/test_plan.md](docs/test_plan.md) for the full verification matrix and 
 
 ## Hardest Bug
 
-`TODO`: Document the hardest bug encountered while developing or verifying `uart_tx`.
+The hardest bug was an off-by-one shift in `DATA`: driving `tx` from `tx_shift[bit_cnt]` lagged by one cycle because `bit_cnt` updates on the clock edge. I fixed it by computing `tx_next` combinationally from `Next_State` and selecting `tx_shift[bit_cnt + 1'b1]` when `State == DATA && baud_cnt == (DIV-1)` so `tx` updates immediately on the transition edge.
 
 ## License
 
